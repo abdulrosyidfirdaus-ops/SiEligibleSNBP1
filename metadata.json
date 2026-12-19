@@ -1,0 +1,6 @@
+{
+  "name": "SiEligible SNBP — Kurikulum Merdeka",
+  "description": "Sistem pemeringkatan dan penentuan siswa eligible SNBP Kurikulum Merdeka berdasarkan nilai leger Semester 1 hingga Semester 5.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,401 @@
+{
+  "entities": {
+    "SchoolSettings": {
+      "title": "SchoolSettings",
+      "description": "Konfigurasi identitas sekolah dan aturan kuota eligible SNBP per akun operator.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID operator pemilik workspace.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolName": {
+          "type": "string",
+          "description": "Nama resmi satuan pendidikan.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "npsn": {
+          "type": "string",
+          "description": "Nomor Pokok Sekolah Nasional.",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "academicYear": {
+          "type": "string",
+          "description": "Tahun ajaran aktif (mis. 2025/2026).",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "principalName": {
+          "type": "string",
+          "description": "Nama kepala sekolah untuk kop laporan resmi.",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "principalNip": {
+          "type": "string",
+          "description": "NIP kepala sekolah.",
+          "minLength": 0,
+          "maxLength": 48
+        },
+        "accreditation": {
+          "type": "string",
+          "description": "Status akreditasi sekolah untuk penetapan kuota.",
+          "enum": ["A", "B", "C", "MANUAL"]
+        },
+        "manualMode": {
+          "type": "string",
+          "description": "Mode kuota manual (persentase atau jumlah siswa).",
+          "enum": ["PERCENT", "COUNT"]
+        },
+        "manualPercentage": {
+          "type": "number",
+          "description": "Persentase kuota manual (0-100)."
+        },
+        "manualCount": {
+          "type": "integer",
+          "description": "Jumlah pasti siswa eligible manual."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat pengaturan dibuat."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat pengaturan diperbarui."
+        }
+      },
+      "required": [
+        "ownerId",
+        "schoolName",
+        "npsn",
+        "academicYear",
+        "principalName",
+        "principalNip",
+        "accreditation",
+        "manualMode",
+        "manualPercentage",
+        "manualCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Mata pelajaran Kurikulum Merdeka yang tercatat pada nilai leger.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "ID numerik mata pelajaran."
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID operator pemilik workspace.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "code": {
+          "type": "string",
+          "description": "Kode singkat mata pelajaran.",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "name": {
+          "type": "string",
+          "description": "Nama lengkap mata pelajaran.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "sortOrder": {
+          "type": "integer",
+          "description": "Urutan tampilan mata pelajaran."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Status aktif mata pelajaran."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat mata pelajaran dibuat."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat mata pelajaran diperbarui."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "code",
+        "name",
+        "sortOrder",
+        "isActive",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Data siswa beserta kumpulan nilai rapor Semester 1 sampai 5.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "ID numerik internal siswa."
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID operator pemilik workspace.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "nisn": {
+          "type": "string",
+          "description": "Nomor Induk Siswa Nasional.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "nis": {
+          "type": "string",
+          "description": "Nomor Induk Siswa sekolah (opsional).",
+          "minLength": 0,
+          "maxLength": 32
+        },
+        "name": {
+          "type": "string",
+          "description": "Nama lengkap siswa.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "className": {
+          "type": "string",
+          "description": "Kelas asal siswa.",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "withdrawn": {
+          "type": "boolean",
+          "description": "Status pengunduran diri dari seleksi SNBP."
+        },
+        "withdrawnAt": {
+          "type": "string",
+          "description": "Waktu pengunduran diri (ISO string atau string kosong bila aktif).",
+          "minLength": 0,
+          "maxLength": 64
+        },
+        "grades": {
+          "type": "array",
+          "description": "Daftar nilai rapor per mata pelajaran dan semester (maks 200 entri)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat siswa dibuat."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat siswa diperbarui."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "nisn",
+        "nis",
+        "name",
+        "className",
+        "withdrawn",
+        "withdrawnAt",
+        "grades",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PortalMeta": {
+      "title": "PortalMeta",
+      "description": "Metadata publik portal cek leger siswa tanpa peringkat maupun status eligible.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID operator pemilik portal.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "portalCode": {
+          "type": "string",
+          "description": "Kode tautan unik portal sekolah.",
+          "minLength": 6,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolName": {
+          "type": "string",
+          "description": "Nama resmi satuan pendidikan.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "npsn": {
+          "type": "string",
+          "description": "Nomor Pokok Sekolah Nasional.",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "academicYear": {
+          "type": "string",
+          "description": "Tahun ajaran aktif.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "isOpen": {
+          "type": "boolean",
+          "description": "Sakelar buka/tutup akses portal cek leger siswa."
+        },
+        "note": {
+          "type": "string",
+          "description": "Catatan/pengumuman opsional operator sekolah.",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "subjects": {
+          "type": "array",
+          "description": "Daftar ringkas mata pelajaran aktif (maks 60)."
+        },
+        "publishedCount": {
+          "type": "integer",
+          "description": "Jumlah siswa yang dipublikasikan pada portal."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat portal dibuat."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat portal terakhir diperbarui."
+        }
+      },
+      "required": [
+        "ownerId",
+        "portalCode",
+        "schoolName",
+        "npsn",
+        "academicYear",
+        "isOpen",
+        "note",
+        "subjects",
+        "publishedCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PortalEntry": {
+      "title": "PortalEntry",
+      "description": "Snapshot leger pribadi satu siswa dengan ID hash SHA-256(portalCode::nisn::nis). Tanpa peringkat atau status eligible.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID operator pemilik portal.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "nisn": {
+          "type": "string",
+          "description": "Nomor Induk Siswa Nasional.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "nis": {
+          "type": "string",
+          "description": "Nomor Induk Siswa sekolah.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "name": {
+          "type": "string",
+          "description": "Nama lengkap siswa.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "className": {
+          "type": "string",
+          "description": "Kelas asal siswa.",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "grades": {
+          "type": "array",
+          "description": "Daftar nilai rapor per mata pelajaran dan semester (maks 200 entri)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat entri dipublikasikan."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat entri diperbarui."
+        }
+      },
+      "required": [
+        "ownerId",
+        "nisn",
+        "nis",
+        "name",
+        "className",
+        "grades",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/config/{configId}": {
+      "schema": {
+        "$ref": "#/entities/SchoolSettings"
+      },
+      "description": "Dokumen konfigurasi sekolah dan kuota SNBP milik operator."
+    },
+    "/users/{userId}/subjects/{subjectId}": {
+      "schema": {
+        "$ref": "#/entities/Subject"
+      },
+      "description": "Koleksi mata pelajaran aktif milik operator."
+    },
+    "/users/{userId}/students/{studentId}": {
+      "schema": {
+        "$ref": "#/entities/Student"
+      },
+      "description": "Koleksi siswa beserta nilai rapor Semester 1-5 milik operator."
+    },
+    "/portals/{portalCode}": {
+      "schema": {
+        "$ref": "#/entities/PortalMeta"
+      },
+      "description": "Metadata portal publik cek leger siswa per sekolah (tanpa daftar siswa atau peringkat)."
+    },
+    "/portals/{portalCode}/entries/{entryKey}": {
+      "schema": {
+        "$ref": "#/entities/PortalEntry"
+      },
+      "description": "Entri leger pribadi satu siswa diakses melalui hash SHA-256(portalCode::nisn::nis) tanpa status eligible/peringkat."
+    }
+  }
+}
